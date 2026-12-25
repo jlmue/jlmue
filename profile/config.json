@@ -1,0 +1,197 @@
+{
+  "username": "jlmue",
+  "name": "JLMÜLLER",
+  "role": "Senior Laravel & Vue.js developer",
+  "location": "East Frisia, Germany",
+  "website": "jlmueller.de",
+  "status": "Open for new projects",
+  "brand": {
+    "logo": "assets/logo.svg",
+    "wordmark": "jlmueller"
+  },
+  "photo": {
+    "file": "assets/photo.png",
+    "crop": {
+      "x": 0.1,
+      "y": 0.02,
+      "size": 0.8
+    }
+  },
+  "about": [
+    {
+      "message": "feat(kosatec): co-develop the new B2B webshop with modern web technologies and AI",
+      "date": "2026"
+    },
+    {
+      "message": "feat(homelab): self-host GitLab, single sign-on and a zero-trust network on Proxmox",
+      "date": "ongoing"
+    },
+    {
+      "message": "feat(portfolio): ship jlmueller.de with its own Laravel, Inertia and Vue content panel",
+      "date": "2026"
+    },
+    {
+      "message": "feat(sport-import): build the real-time supply chain system, CI/CD and pallet shipping",
+      "date": "2021 – 2025"
+    },
+    {
+      "message": "feat(mhq): build an internal corporate news portal with Vue.js",
+      "date": "2020 – 2021"
+    },
+    {
+      "message": "init: start as an IHK-certified IT specialist for application development",
+      "date": "2017"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Laravel",
+      "icon": "laravel"
+    },
+    {
+      "name": "Vue.js",
+      "icon": "vuedotjs"
+    },
+    {
+      "name": "Inertia",
+      "icon": "inertia"
+    },
+    {
+      "name": "Livewire",
+      "icon": "livewire"
+    },
+    {
+      "name": "Filament",
+      "icon": "filament"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "Pest",
+      "icon": "pest"
+    },
+    {
+      "name": "PHP",
+      "icon": "php"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "SCSS",
+      "icon": "sass"
+    },
+    {
+      "name": "SQL",
+      "icon": "mariadb"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Ansible",
+      "icon": "ansible"
+    },
+    {
+      "name": "GitLab",
+      "icon": "gitlab"
+    },
+    {
+      "name": "Claude Code",
+      "icon": "claude"
+    },
+    {
+      "name": "PhpStorm",
+      "icon": "phpstorm"
+    }
+  ],
+  "projects": [
+    {
+      "name": "noteloom",
+      "url": "https://github.com/jlmue/noteloom",
+      "description": "A note management app built with Laravel and Livewire as a technical work sample.",
+      "language": "Blade",
+      "tags": [
+        "Laravel",
+        "Livewire",
+        "CRUD"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "icon": "globe",
+      "url": "https://jlmueller.de/en"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://de.linkedin.com/in/jan-lukas-m%C3%BCller-b2219820b"
+    },
+    {
+      "label": "XING",
+      "icon": "xing",
+      "url": "https://www.xing.com/profile/JanLukas_Mueller4"
+    },
+    {
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:portfolio@jlmueller.de"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#F5F5F5",
+      "border": "#AFAFAF",
+      "field": "#DDDEDD",
+      "text": "#120E10",
+      "muted": "#49494A",
+      "accent": "#E60000",
+      "accentText": "#990000",
+      "status": "#00A63E",
+      "squares": [
+        "#DDDEDD",
+        "#AFAFAF",
+        "#7C7B7C",
+        "#49494A",
+        "#120E10"
+      ],
+      "portrait": [
+        "#FFC9C9",
+        "#F78D88",
+        "#E60000",
+        "#990000",
+        "#5C0508"
+      ]
+    },
+    "dark": {
+      "card": "#120E10",
+      "border": "#5B5B5C",
+      "field": "#332B2F",
+      "text": "#F5F5F5",
+      "muted": "#AFAFAF",
+      "accent": "#FF1A1A",
+      "accentText": "#FF1A1A",
+      "status": "#00A63E",
+      "squares": [
+        "#332B2F",
+        "#5B5B5C",
+        "#858585",
+        "#AFAFAF",
+        "#F5F5F5"
+      ],
+      "portrait": [
+        "#460809",
+        "#990000",
+        "#E60000",
+        "#FF1A1A",
+        "#FF8080"
+      ]
+    }
+  }
+}
