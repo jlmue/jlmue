@@ -495,7 +495,77 @@ async function loadPhoto(photo) {
         const level = Math.floor((linear * 0.65 + rank * 0.35) * SHADES);
         return Math.min(SHADES - 1, level);
     });
-    return calmShades(levels);
+    // A cell on the outline, or one the photo only partly covers (a soft
+    // cut-out edge, a fade at the bottom), is a mix of subject and nothing.
+    const soft = levels.map(
+        (level, i) =>
+            level >= 0 &&
+            ((meta.hasAlpha && coverage[i] < 0.98) ||
+                // The picture's own border cuts through the subject too.
+                photoNeighbours(i).length < 4 ||
+                photoNeighbours(i).some((j) => background[j])),
+    );
+    return trimOutline(
+        calmShades(settleEdges(dropSpecks(levels), soft)),
+        background,
+    );
+}
+
+const middleOf = (values) => [...values].sort((a, b) => a - b)[values.length >> 1];
+
+// A single cell that no neighbour comes within a shade of is noise, not a
+// feature: an eye or a mouth is always more than one cell.
+function dropSpecks(levels) {
+    return levels.map((level, i) => {
+        if (level < 0) {
+            return level;
+        }
+        const around = photoNeighbours(i, true)
+            .map((j) => levels[j])
+            .filter((other) => other >= 0);
+        const alone = around.every((other) => Math.abs(other - level) >= 2);
+        return around.length >= 5 && alone ? middleOf(around) : level;
+    });
+}
+
+// Last, a cell on the outline that still stands out from the subject around
+// it (at most one neighbour shares its shade) takes the middle shade.
+function trimOutline(levels, background) {
+    return levels.map((level, i) => {
+        const beside = photoNeighbours(i);
+        if (level < 0 || (beside.length === 4 && !beside.some((j) => background[j]))) {
+            return level;
+        }
+        const around = photoNeighbours(i, true)
+            .map((j) => levels[j])
+            .filter((other) => other >= 0);
+        const same = around.filter((other) => other === level).length;
+        return around.length >= 3 && same <= 1 ? middleOf(around) : level;
+    });
+}
+
+// Soft cells take the shade of the solid subject beside them, working
+// outwards, so the outline carries the shape and not its own stray shades.
+function settleEdges(levels, soft) {
+    const cells = [...levels];
+    let open = soft.map(Boolean);
+    for (let pass = 0; pass < 6 && open.some(Boolean); pass++) {
+        const next = [...open];
+        cells.forEach((level, i) => {
+            if (!open[i]) {
+                return;
+            }
+            const solid = photoNeighbours(i, true)
+                .filter((j) => cells[j] >= 0 && !open[j])
+                .map((j) => cells[j]);
+            if (solid.length) {
+                cells[i] = middleOf(solid);
+                next[i] = false;
+            }
+        });
+        open = next;
+    }
+    return cells;
 }
 
 const brightness = (r, g, b) => 0.6 * r + 0.35 * g + 0.05 * b;
