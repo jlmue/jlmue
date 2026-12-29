@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jlmue/noteloom"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-noteloom-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-noteloom-light.svg"><img src="profile/cards/project-noteloom-light.svg" width="100%" alt="noteloom: A note management app built with Laravel and Livewire as a technical work sample."></picture></a>
+  <a href="https://github.com/jlmue/noteloom"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-noteloom-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-noteloom-light.svg"><img src="profile/cards/project-noteloom-light.svg" width="50%" alt="noteloom: A note management app built with Laravel and Livewire as a technical work sample."></picture></a><a href="https://github.com/jlmue/noteloom-voice"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-noteloom-voice-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-noteloom-voice-light.svg"><img src="profile/cards/project-noteloom-voice-light.svg" width="50%" alt="noteloom-voice: Voice-first notes and tasks: speak a thought, it is transcribed locally with whisper.cpp and written up by Claude."></picture></a>
 </p>
 
 <p align="center">
