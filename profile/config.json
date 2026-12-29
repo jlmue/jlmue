@@ -19,6 +19,10 @@
   },
   "about": [
     {
+      "message": "feat(noteloom-voice): turn speech into notes and tasks with whisper.cpp and Claude",
+      "date": "2026"
+    },
+    {
       "message": "feat(kosatec): co-develop the new B2B webshop with modern web technologies and AI",
       "date": "2026"
     },
