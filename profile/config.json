@@ -120,6 +120,17 @@
         "Livewire",
         "CRUD"
       ]
+    },
+    {
+      "name": "noteloom-voice",
+      "url": "https://github.com/jlmue/noteloom-voice",
+      "description": "Voice-first notes and tasks: speak a thought, it is transcribed locally with whisper.cpp and written up by Claude.",
+      "language": "PHP",
+      "tags": [
+        "Laravel",
+        "Vue",
+        "Inertia"
+      ]
     }
   ],
   "links": [
