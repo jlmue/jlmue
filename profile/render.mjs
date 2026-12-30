@@ -276,13 +276,14 @@ async function subsetFace(face, characters) {
 
 /* --------------------------------------------------------------------- logo */
 
-// The brand mark is an SVG in profile/assets/. Its drawing is inlined into the
-// header, since a card cannot load a second file.
-async function loadLogo(brand) {
-    if (!brand?.logo) {
+// A mark is an SVG in profile/assets/: the brand's for the header, a project's
+// own for its card. Its drawing is inlined, since a card cannot load a second
+// file.
+async function loadLogo(file) {
+    if (!file) {
         return null;
     }
-    const svg = await readFile(path.join(ROOT, brand.logo), 'utf8');
+    const svg = await readFile(path.join(ROOT, file), 'utf8');
     const [, width, height] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
     return {
         size: Math.max(+width, +height),
@@ -1661,17 +1662,23 @@ function drawProjectsHeading({ theme, config }) {
 const wrapDescription = (project, width) =>
     clampLines(wrapWidth(project.description, 'body400', 19, width - 2 * PAD), 3);
 
-function drawProject({ theme, project, width, rowLines, slot }) {
+function drawProject({ theme, project, logo, width, rowLines, slot }) {
     const { sq, text, muted, surface, border } = theme;
     const baseline = 118 + rowLines * 28;
     const card = new Card(width, baseline + 36, theme, { slot });
     const random = seededRandom(project.name);
     const lines = wrapDescription(project, width);
 
+    // The project's own logo where it has one, the GitHub mark otherwise.
+    const mark = logo ? 32 : 28;
     card.add(
-        `<g class="${card.anim('p', 0.15)}">${drawIcon('github', PAD, 36, 28, text)}</g>`,
+        `<g class="${card.anim('p', 0.15)}">${
+            logo
+                ? `<g transform="translate(${PAD} 34) scale(${num(mark / logo.size)})">${logo.markup}</g>`
+                : drawIcon('github', PAD, 36, mark, text)
+        }</g>`,
     );
-    card.text(PAD + 42, 60, project.name, {
+    card.text(PAD + mark + 14, 60, project.name, {
         font: 'label',
         size: 28,
         fill: text,
@@ -1848,7 +1855,7 @@ function buildReadme(config, data, projectCards) {
 const config = JSON.parse(await readFile(path.join(ROOT, 'config.json'), 'utf8'));
 const data = await loadData(config.username);
 const photo = await loadPhoto(config.photo);
-const logo = await loadLogo(config.brand);
+const logo = await loadLogo(config.brand?.logo);
 
 // An odd project out gets the full width, so a single repo is not left
 // sitting in half a row.
@@ -1858,6 +1865,9 @@ const projectCards = config.projects.map((project, i, all) => ({
     width: all.length % 2 === 1 && i === all.length - 1 ? FULL : HALF,
     slot: all.length % 2 === 1 && i === all.length - 1 ? undefined : [i % 2, 2],
 }));
+for (const entry of projectCards) {
+    entry.logo = await loadLogo(entry.project.logo);
+}
 // Cards that share a README row share a height.
 projectCards.forEach((entry, i) => {
     const pair = projectCards.slice(i - (i % 2), i - (i % 2) + 2);
@@ -1888,8 +1898,8 @@ for (const mode of ['light', 'dark']) {
     if (projectCards.length) {
         cards.projects = drawProjectsHeading(context);
     }
-    for (const { project, file, width, rowLines, slot } of projectCards) {
-        cards[file] = drawProject({ ...context, project, width, rowLines, slot });
+    for (const { project, file, width, rowLines, slot, logo } of projectCards) {
+        cards[file] = drawProject({ ...context, project, logo, width, rowLines, slot });
     }
     config.links.forEach((link, i, all) => {
         cards['link-' + slug(link.label)] = drawLink({

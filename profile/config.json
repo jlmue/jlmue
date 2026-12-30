@@ -116,6 +116,7 @@
   "projects": [
     {
       "name": "noteloom",
+      "logo": "assets/projects/noteloom.svg",
       "url": "https://github.com/jlmue/noteloom",
       "description": "A note management app built with Laravel and Livewire as a technical work sample.",
       "language": "Blade",
@@ -127,6 +128,7 @@
     },
     {
       "name": "noteloom-voice",
+      "logo": "assets/projects/noteloom-voice.svg",
       "url": "https://github.com/jlmue/noteloom-voice",
       "description": "Voice-first notes and tasks: speak a thought, it is transcribed locally with whisper.cpp and written up by Claude.",
       "language": "PHP",
