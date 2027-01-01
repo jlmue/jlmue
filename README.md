@@ -37,5 +37,5 @@
 </p>
 
 <p align="center">
-  <sub>© 2026 Jan-Lukas Müller. All rights reserved, see <a href="LICENSE">LICENSE</a>.</sub>
+  <sub>© 2027 Jan-Lukas Müller. All rights reserved, see <a href="LICENSE">LICENSE</a>.</sub>
 </p>
